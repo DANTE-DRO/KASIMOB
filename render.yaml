@@ -1,0 +1,39 @@
+# ==============================================
+# Render.com Deployment Configuration for KASIMOB
+# ==============================================
+services:
+  - type: web
+    name: kasimob-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install && node seed.js
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        value: "11kasisi72"
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: MPESA_ENV
+        value: sandbox
+      - key: MPESA_CONSUMER_KEY
+        value: "k232eutaV7AgV8jgFGJkKghNFeMlwZp2Bfq9Q1GFwRF0puc9"
+      - key: MPESA_CONSUMER_SECRET
+        value: "LxKcEVb5WwZXzr3keUFul3LaLVwE0F4OuAOeVbYa6gfzoKPWQJH5Kd1EtYZsekTy"
+      - key: MPESA_SHORTCODE
+        value: "174379"
+      - key: MPESA_PASSKEY
+        value: "bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919"
+      - key: MPESA_CALLBACK_URL
+        value: "https://kasimob-backend.onrender.com/api/mpesa/callback"
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: kasimob-data
+      mountPath: /var/data
+      sizeGB: 1

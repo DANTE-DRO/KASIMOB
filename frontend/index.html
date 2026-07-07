@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="KASIMOB - Luxury Fashion, Shoes and Bags. Kenya's Premier Online Store." />
+<title>KASIMOB — Luxury Fashion • Kenya</title>
+<link rel="icon" href="https://i.imgur.com/mt5Sppo.jpeg" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader">
+  <div class="loader-ring"></div>
+</div>
+
+<!-- Particles -->
+<div class="particles" id="particles"></div>
+
+<!-- Toasts -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Top bar -->
+<div class="top-bar">
+  <div>🇰🇪 Kenya</div>
+  <div class="marquee"><span>✨ FREE Delivery on Orders above KSh 5,000 • Fast Nationwide Shipping • 30-Day Easy Returns • Pay Securely via M-Pesa ✨</span></div>
+  <div>Need help? +254 700 000 000</div>
+</div>
+
+<!-- Header -->
+<header class="main-header">
+  <div class="header-inner">
+    <div class="logo-wrap" onclick="location.href='#top'">
+      <img src="https://i.imgur.com/mt5Sppo.jpeg" alt="KASIMOB" class="logo-img" onerror="this.style.display='none'" />
+      <div class="logo-text">KASIMOB</div>
+    </div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search for clothes, shoes, bags..." />
+      <button onclick="performSearch()"><i class="fas fa-search"></i> Search</button>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-icon" title="Track Order" onclick="openTrackOrder()"><i class="fas fa-truck"></i></button>
+      <button class="btn-icon" title="Admin" onclick="openAdminLogin()"><i class="fas fa-user-shield"></i></button>
+      <button class="btn-icon" title="Cart" onclick="openCart()">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Category Nav -->
+<nav class="category-nav">
+  <div class="category-nav-inner">
+    <a href="#" class="cat-link active" data-cat="all">All Products</a>
+    <a href="#" class="cat-link" data-cat="clothing" data-sub="men">Men's Clothing</a>
+    <a href="#" class="cat-link" data-cat="clothing" data-sub="women">Women's Clothing</a>
+    <a href="#" class="cat-link" data-cat="clothing" data-sub="kids">Kids</a>
+    <a href="#" class="cat-link" data-cat="shoes">Shoes</a>
+    <a href="#" class="cat-link" data-cat="bags">Bags</a>
+    <a href="#" class="cat-link" data-featured="1">✨ Featured</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-scene">
+
+    <!-- SVG Cartoon character -->
+    <svg id="cartoon" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+      <g class="cartoon-bounce">
+        <!-- Body -->
+        <ellipse cx="100" cy="160" rx="40" ry="55" fill="#d4af37"/>
+        <ellipse cx="100" cy="158" rx="32" ry="45" fill="#f4d47a"/>
+        <!-- Head -->
+        <circle cx="100" cy="80" r="45" fill="#f4d47a" stroke="#a8862a" stroke-width="2"/>
+        <!-- Hair/Crown -->
+        <path d="M60,55 Q75,25 100,35 Q125,25 140,55 L135,70 Q120,50 100,55 Q80,50 65,70 Z" fill="#a8862a"/>
+        <!-- Eyes -->
+        <circle cx="85" cy="80" r="7" fill="#fff"/>
+        <circle cx="115" cy="80" r="7" fill="#fff"/>
+        <circle cx="86" cy="82" r="4" fill="#0a0a0a"/>
+        <circle cx="116" cy="82" r="4" fill="#0a0a0a"/>
+        <circle cx="87" cy="80" r="1.5" fill="#fff"/>
+        <circle cx="117" cy="80" r="1.5" fill="#fff"/>
+        <!-- Smile -->
+        <path d="M85,100 Q100,115 115,100" stroke="#0a0a0a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Cheeks -->
+        <circle cx="75" cy="95" r="4" fill="#e74c3c" opacity="0.4"/>
+        <circle cx="125" cy="95" r="4" fill="#e74c3c" opacity="0.4"/>
+        <!-- Arms (one holding rope) -->
+        <path d="M65,140 Q40,150 20,180" stroke="#f4d47a" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M135,140 Q160,120 175,110" stroke="#f4d47a" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <!-- Hands -->
+        <circle cx="20" cy="180" r="8" fill="#f4d47a" stroke="#a8862a" stroke-width="1.5"/>
+        <circle cx="175" cy="110" r="8" fill="#f4d47a" stroke="#a8862a" stroke-width="1.5"/>
+        <!-- Legs -->
+        <rect x="82" y="200" width="12" height="35" fill="#0a0a0a" rx="4"/>
+        <rect x="106" y="200" width="12" height="35" fill="#0a0a0a" rx="4"/>
+        <!-- Shoes -->
+        <ellipse cx="88" cy="235" rx="10" ry="5" fill="#d4af37"/>
+        <ellipse cx="112" cy="235" rx="10" ry="5" fill="#d4af37"/>
+        <!-- Rope going out to right -->
+        <line x1="175" y1="110" x2="220" y2="90" stroke="#d4af37" stroke-width="2" stroke-dasharray="3,3"/>
+      </g>
+    </svg>
+
+    <!-- KASIMOB Title with letter-by-letter animation -->
+    <h1 class="hero-title">
+      <span>K</span><span>A</span><span>S</span><span>I</span><span>M</span><span>O</span><span>B</span>
+    </h1>
+
+    <div class="hero-tagline">
+      Luxury Fashion
+      <small>Where Style Meets Elegance</small>
+    </div>
+    <div class="hero-scroll-cue"><i class="fas fa-chevron-down"></i></div>
+  </div>
+</section>
+
+<!-- Featured banners -->
+<section class="section">
+  <div class="banner-grid">
+    <div class="banner" onclick="filterBy('clothing','women')" style="background: linear-gradient(135deg,#4a1a1a,#1a1a1a);">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200" alt="Women's Collection" />
+      <div class="banner-content">
+        <h3>Women's Elegance</h3>
+        <p>Discover our stunning collection of dresses & accessories</p>
+        <button class="shop-btn">Shop Now <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+    <div class="banner" onclick="filterBy('shoes')">
+      <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800" alt="Shoes" />
+      <div class="banner-content">
+        <h3>Premium Shoes</h3>
+        <p>Step into luxury</p>
+        <button class="shop-btn">Explore</button>
+      </div>
+    </div>
+    <div class="banner" onclick="filterBy('bags')">
+      <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800" alt="Bags" />
+      <div class="banner-content">
+        <h3>Designer Bags</h3>
+        <p>Carry class everywhere</p>
+        <button class="shop-btn">Shop Bags</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products section -->
+<section class="section" id="products">
+  <h2 class="section-title" id="sectionTitle">Featured Products</h2>
+
+  <div class="products-controls">
+    <div class="filter-chips" id="filterChips">
+      <span class="chip active" data-filter="all">All</span>
+      <span class="chip" data-filter="new">New Arrivals</span>
+      <span class="chip" data-filter="sale">On Sale</span>
+      <span class="chip" data-filter="top">Top Rated</span>
+    </div>
+    <select class="sort-select" id="sortSelect">
+      <option value="newest">Newest First</option>
+      <option value="price_asc">Price: Low to High</option>
+      <option value="price_desc">Price: High to Low</option>
+      <option value="rating">Highest Rated</option>
+      <option value="popular">Most Popular</option>
+    </select>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+    <!-- Products injected via JS -->
+  </div>
+
+  <div style="text-align:center; margin-top: 30px;">
+    <button class="btn-secondary" id="loadMoreBtn" onclick="loadMore()" style="display:none;">Load More Products</button>
+  </div>
+</section>
+
+<!-- Modals -->
+<div class="overlay" id="productModal" onclick="if(event.target===this)closeProductModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeProductModal()"><i class="fas fa-times"></i></button>
+    <div id="productDetailContent"></div>
+  </div>
+</div>
+
+<!-- Cart drawer -->
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-header">
+    <h3><i class="fas fa-shopping-bag"></i> Your Cart</h3>
+    <button class="drawer-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="drawer-body" id="cartBody">
+    <div class="empty-cart">
+      <div class="empty-cart-icon"><i class="fas fa-shopping-bag"></i></div>
+      <p>Your cart is empty</p>
+    </div>
+  </div>
+  <div class="drawer-footer">
+    <div class="cart-summary" id="cartSummary" style="display:none;">
+      <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal">KSh 0</span></div>
+      <div class="summary-row"><span>Shipping</span><span id="sumShipping">KSh 300</span></div>
+      <div class="summary-row total"><span>Total</span><span id="sumTotal">KSh 0</span></div>
+    </div>
+    <button class="btn-primary checkout-btn" id="checkoutBtn" onclick="openCheckout()" disabled>
+      Proceed to Checkout <i class="fas fa-arrow-right"></i>
+    </button>
+  </div>
+</div>
+
+<!-- Checkout modal -->
+<div class="overlay" id="checkoutModal" onclick="if(event.target===this)closeCheckout()">
+  <div class="modal checkout-modal">
+    <button class="modal-close" onclick="closeCheckout()"><i class="fas fa-times"></i></button>
+    <div class="checkout-form">
+      <h2><i class="fas fa-lock"></i> Secure Checkout</h2>
+
+      <div class="checkout-steps">
+        <div class="step-indicator active" id="step-1"><div class="step-circle">1</div><span>Details</span></div>
+        <div class="step-indicator" id="step-2"><div class="step-circle">2</div><span>Payment</span></div>
+        <div class="step-indicator" id="step-3"><div class="step-circle">3</div><span>Confirm</span></div>
+      </div>
+
+      <!-- Step 1: Details -->
+      <div id="checkoutStep1">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="chkName" placeholder="John Doe" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone (M-Pesa) *</label>
+            <input type="tel" id="chkPhone" placeholder="0712345678" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="chkEmail" placeholder="you@example.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Delivery Address *</label>
+          <textarea id="chkAddress" rows="2" placeholder="Estate, street, apartment number" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>City / Town *</label>
+          <input type="text" id="chkCity" placeholder="Nairobi" required />
+        </div>
+        <div class="form-group">
+          <label>Order Notes (optional)</label>
+          <textarea id="chkNotes" rows="2" placeholder="Any special instructions?"></textarea>
+        </div>
+        <button class="btn-primary" onclick="goToStep(2)" style="width:100%;">Continue to Payment <i class="fas fa-arrow-right"></i></button>
+      </div>
+
+      <!-- Step 2: Payment -->
+      <div id="checkoutStep2" style="display:none;">
+        <div class="payment-methods">
+          <div class="pay-method active" data-method="mpesa">
+            <div class="pay-method-icon">📱</div>
+            <div class="pay-method-info">
+              <h4>M-Pesa STK Push</h4>
+              <p>Pay instantly via M-Pesa. You'll receive a prompt on your phone.</p>
+            </div>
+            <i class="fas fa-check-circle" style="color: var(--gold);"></i>
+          </div>
+          <div class="pay-method" data-method="cod" style="opacity:0.5;">
+            <div class="pay-method-icon">💵</div>
+            <div class="pay-method-info">
+              <h4>Cash on Delivery</h4>
+              <p>Coming soon</p>
+            </div>
+          </div>
+        </div>
+        <div class="summary-row total" style="border:none;">
+          <span>Amount to Pay</span><span id="chkTotal" style="color:var(--gold);">KSh 0</span>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:20px;">
+          <button class="btn-secondary" onclick="goToStep(1)" style="flex:1;"><i class="fas fa-arrow-left"></i> Back</button>
+          <button class="btn-primary" onclick="submitOrder()" id="payNowBtn" style="flex:2;">
+            <i class="fas fa-mobile-alt"></i> Pay via M-Pesa
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Processing/Confirm -->
+      <div id="checkoutStep3" style="display:none;">
+        <div id="stkStatus" class="stk-status processing">
+          <div class="spin-loader"></div>
+          <h3 style="color: var(--gold); margin-bottom:10px;">Check Your Phone</h3>
+          <p style="color: var(--grey-light);">A payment prompt has been sent to your M-Pesa. Please enter your PIN to complete the transaction.</p>
+          <p style="color: var(--grey); margin-top:10px; font-size:13px;">Order: <strong id="stkOrderNum">-</strong></p>
+        </div>
+        <div id="orderResult" style="display:none;"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Admin login modal -->
+<div class="overlay" id="adminLoginModal" onclick="if(event.target===this)closeAdminLogin()">
+  <div class="modal admin-login-modal">
+    <button class="modal-close" onclick="closeAdminLogin()"><i class="fas fa-times"></i></button>
+    <div class="form-content">
+      <div class="lock-icon"><i class="fas fa-user-shield"></i></div>
+      <h2>Admin Access</h2>
+      <p style="color: var(--grey); margin-bottom: 25px;">Enter admin password to continue</p>
+      <div class="form-group">
+        <input type="password" id="adminPass" placeholder="Password" onkeypress="if(event.key==='Enter')adminLogin()" />
+      </div>
+      <button class="btn-primary" onclick="adminLogin()" style="width:100%;">
+        <i class="fas fa-unlock"></i> Sign In
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Track order modal -->
+<div class="overlay" id="trackOrderModal" onclick="if(event.target===this)closeTrackOrder()">
+  <div class="modal admin-login-modal">
+    <button class="modal-close" onclick="closeTrackOrder()"><i class="fas fa-times"></i></button>
+    <div class="form-content">
+      <div class="lock-icon"><i class="fas fa-truck"></i></div>
+      <h2>Track Your Order</h2>
+      <p style="color: var(--grey); margin-bottom: 25px;">Enter your order number</p>
+      <div class="form-group">
+        <input type="text" id="trackOrderNum" placeholder="KSM2024XXXX" />
+      </div>
+      <button class="btn-primary" onclick="trackOrder()" style="width:100%;">
+        <i class="fas fa-search"></i> Track
+      </button>
+      <div id="trackResult" style="margin-top:20px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4><i class="fas fa-crown"></i> KASIMOB</h4>
+      <p>Kenya's premier destination for luxury clothing, shoes, and bags. Elegance for every occasion.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#" onclick="filterBy('clothing','men')">Men</a>
+      <a href="#" onclick="filterBy('clothing','women')">Women</a>
+      <a href="#" onclick="filterBy('clothing','kids')">Kids</a>
+      <a href="#" onclick="filterBy('shoes')">Shoes</a>
+      <a href="#" onclick="filterBy('bags')">Bags</a>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <a href="#">Contact Us</a>
+      <a href="#">Shipping Info</a>
+      <a href="#">Returns Policy</a>
+      <a href="#">FAQs</a>
+      <a href="#" onclick="openTrackOrder()">Track Order</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p><i class="fas fa-phone"></i> +254 700 000 000</p>
+      <p><i class="fas fa-envelope"></i> hello@kasimob.co.ke</p>
+      <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2024 KASIMOB. All rights reserved. Payments secured by M-Pesa.
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
